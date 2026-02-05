@@ -1,0 +1,460 @@
+/* Alex Frandsen, IFT 301 20252, 04/20/2024 */
+
+@charset "utf-8";
+
+/* Formatting Reset */
+address, article, aside, blockquote, body, cite, div, dl, dt,
+dd, em, figcaption, figure, footer, h1, h2, h3, h4, h5, h6, 
+header, html, img, li, main, nav, ol, p, section, span, ul {
+    background: transparent;
+    font-size: 100%;
+    margin: 0;
+    padding: 0;
+    vertical-align: baseline;
+}
+
+html {
+	height: 100%;
+	font-size: 40px;
+	font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+    color: black;
+    background-color: #9B8B8D; 
+    
+}
+
+/* Defines banner specifications */
+body > header > img {
+    width: 100%;
+    max-width: 100%;
+    height: 8rem;
+    display: block;
+    margin: 0 auto;
+    
+}
+
+/* Navigational Bar Layout/Styles*/
+nav.navBar > ul {
+    display: flex;
+    background-color: #333;
+    padding: 0;
+    justify-content: space-evenly;
+    list-style-type: none;
+}
+nav.navBar > ul > li {
+    color: #C41E3A;
+    padding: 10px;
+    text-align: center;
+}
+.navBar > ul > li a {
+    color: #C41E3A; 
+    text-decoration: none; 
+}
+nav.navBar > ul > li a:hover {
+    background-color: #FFBF00;
+    text-decoration: underline;
+}
+
+/* Opening Header */
+main h1#Greeting {
+    color: #BF1414;
+    text-shadow: 0 0 .25rem #ffffff;
+    display: flex;
+    font-size: 150%;
+    padding: 2rem;
+    border-bottom: .4rem black double;
+    justify-content: center;
+}
+
+/* Main body text for home page */ 
+main p.indexText {
+  float: left;
+  position: relative;
+  text-align: center;
+  top: 50%;
+  right: -20%;
+  width: 60%;
+  letter-spacing: .15rem;
+}
+
+
+/* Right side column on home page (displays contact information) */
+body aside.Contact {
+    text-align: center;
+    float: right;
+    font-size: 87%;
+    padding: 1.5rem;
+    width: 5rem;
+    border-left: .15rem black solid;
+}
+body aside.Contact h4 {
+    color: whitesmoke;
+}
+body aside.Contact a {
+    color:#C41E3A;
+    text-decoration: underline; 
+}
+
+/* Left side column on home page (displays currently featured articles) */
+body aside.featArticles {
+    position: absolute;
+    text-align: center;
+    float: none;
+    font-size: 87%;
+    padding: 1.5rem;
+    width: 5rem;
+    border-right: .15rem black solid;
+    color: #C41E3A;
+}
+/* Alters list item elements highlighting featured articles */
+body aside.featArticles li {
+    color: #FFBF00;
+    text-shadow: 0 0 .25rem #C41E3A;
+    list-style-type: upper-latin;
+    letter-spacing: .1rem;
+}
+
+main > p > img {
+    display: flex;
+    width: 100%;
+    text-align: center;
+    padding-top: 2rem;
+}
+/* Footer for all pages besides home */
+div.footer {
+    display: flex;
+    flex-direction: row;
+    flex-basis: 100%;
+    flex: 1;
+    color: white;
+    background-color: #C41E3A;
+    justify-content: center;
+    font-size: .8rem;
+}
+
+/* Dates Page */
+main section.dateStyle {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    color: white;
+    background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;
+    padding: 1.5rem;
+    margin: 1.5rem;
+    border: .15rem black solid;
+    justify-content: space-evenly;
+    list-style-type: none;
+    text-align: center;
+}
+/* Defines rules and text dimensions for ul and li elements within dataStyle */
+main section.dateStyle ul, main section.dataStyle li {
+    list-style-type: none;
+    text-decoration: none;
+    font-size: .8rem;
+    line-height: 1.35rem;
+}
+
+/* Draft Season Page */
+div.draftGrid {
+	display: grid;
+	grid-template-rows: repeat(8, 1fr);
+	grid-template-columns: repeat(8, 1fr);
+	gap: 4em 2em;
+	width: 100%;
+	height: 100%;
+}
+/* Primary text body */
+div.draftBody {
+	grid-area: 1 / 3 / 9 / 7;
+    color: white;
+	background-color: #7B1324;
+    border: .15rem black solid;
+    border-top: none;
+    padding-top: .5rem;
+}
+div.draftBody > p {
+    padding-top: 1rem;
+    padding-left: .5rem;
+}
+/* Defines grid parameters and left column aesthetics */ 
+div.draftLeft {
+	grid-area: 1 / 1 / 9 / 3;
+    color: white;
+	background-color: #333;
+    border-right: .15rem black solid;
+    padding-top: .5rem;
+    
+}
+/* Defines header properties for sidebars */
+div.draftBody h1, div.draftLeft h1, div.draftRight h1 {
+    text-shadow: 0 0 .25rem #C41E3A;
+    text-align: center;
+    text-decoration: underline;
+}
+div.draftLeft ol li, div.draftRight ol li {
+    text-align: center;
+    list-style-type: none;
+    padding-top: .5rem;
+    font-size: smaller;
+}
+/* Defines grid parameters and right column aesthetics */ 
+div.draftRight {
+	grid-area: 1 / 7 / 9 / 9;
+    color: white;
+	background-color: #333;
+    border-left: .15rem black solid;
+    padding-top: .5rem ;
+}
+
+/* History Page */ 
+div.histGrid {
+	display: grid;
+	grid-template-rows: repeat(4, 1fr);
+	grid-template-columns: repeat(4, 1fr);
+	gap: 3em;
+	width: 100%;
+	height: 100%;
+}
+/* Body text for history page */
+div.histBody {
+	grid-area: 1 / 1 / 5 / 4;
+    color: white;
+	background-color: #333;
+    border-right: .15rem black solid;
+    padding-top: 1rem;
+    padding-left: .5rem;
+    letter-spacing: .2rem;
+}
+/* Picture 1 specs */
+div.histPic1 {
+	grid-area: 1 / 4 / 2 / 5;
+    color: white;
+    background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;
+    text-align: center;
+    padding-top: .5rem;
+    border-left: .1rem black solid;
+}
+
+div.histPic1 img {
+    width: 100%;
+    height: 91%;
+    padding-top: .75rem;
+}
+/* Picture 2 specs */
+div.histPic2 {
+	grid-area: 2 / 4 / 3 / 5;
+    color: white;
+    background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;;
+    text-align: center;
+    padding-top: .5rem;
+    border: .1rem black solid;
+}
+div.histPic2 img {
+    width: 100%;
+    height: 91%;
+    background-color: white;
+}
+/* Picture 3 specs */
+div.histPic3 {
+	grid-area: 3 / 4 / 4 / 5;
+    color: white;
+	background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;
+    text-align: center;
+    border: .1rem black solid;
+      
+}
+div.histPic3 img {
+    width: 100%;
+    height: 91%;
+}
+/* Picture 4 specs */
+div.histPic4 {
+	grid-area: 4 / 4 / 5 / 5;
+	color: white;
+    background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;
+    text-align: center;
+    padding-top: .5rem;
+    border: .1rem black solid;
+}
+div.histPic4 img {
+    width: 100%;
+    height: 85%;
+    background-color: white;
+}
+
+/* Community Page */
+div.comGrid {
+	display: grid;
+	grid-template-rows: repeat(8, 1fr);
+	grid-template-columns: repeat(8, 1fr);
+	gap: 3em;
+	width: 100%;
+	height: 100%;
+}
+/* Establishes rows and scheme for post headers*/
+div.comPost1 {
+	grid-area: 1 / 3 / 3 / 7;
+    color: white;
+	background-color: #7B1324;
+    text-align: center;
+    padding: .25rem;
+    border: .15rem black solid;
+    border-top: none;
+}
+div.comPost2 {
+	grid-area: 3 / 3 / 5 / 7;
+    color: white;
+	background-color: #7B1324;
+    text-align: center;
+    padding: .25rem;
+    border: .15rem black solid;
+}
+div.comPost3 {
+	grid-area: 5 / 3 / 7 / 7;
+	color: white;
+	background-color: #7B1324;
+    text-align: center;
+    padding: .25rem;
+    border: .15rem black solid;
+}
+div.comPost4 {
+	grid-area: 7 / 3 / 9 / 7;
+	color: white;
+	background-color: #7B1324;
+    text-align: center;
+    padding: .25rem;
+    border: .15rem black solid;
+}
+/* Defines rules column parameters and style */
+div.comRules {
+	grid-area: 1 / 1 / 9 / 3;
+    color: white;
+	background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;
+    text-align: center;
+    font-size: larger;
+    padding-top: .5rem;
+    border-right: .15rem black solid;
+
+}
+div.comRules h1 {
+    text-decoration: underline;
+}
+div.comRules ol li {
+    font-size: smaller;
+    padding-top: .75rem;
+    letter-spacing: .08rem;
+}
+/* Defines 'post here' button parameters and style */
+div.comPublish {
+	grid-area: 1 / 7 / 3 / 9;
+	background-color: white;
+    text-align: center;
+    text-decoration: underline;
+    font-size: 150%;
+    padding-top: 1rem;
+    border-left: .15rem black solid;
+    border-bottom: .15rem black solid;
+}
+div.comPublish a {
+    color: #C41E3A;
+}
+div.comPublish a:hover {
+    background-color: #FFBF00;
+}
+/* Fan-made logo dedicated to community page*/
+div.comPic, div.comPic img {
+	grid-area: 3 / 7 / 9 / 9;
+	width: 100%;
+    height: 100%;
+}
+
+/* Media Page */
+div.medGrid, div.medGrid img {
+	display: grid;
+	grid-template-rows: repeat(8, 1fr);
+	grid-template-columns: repeat(8, 1fr);
+	gap: 3em;
+    color: white;
+    background-color: #333;
+    text-shadow: 0 0 .25rem #C41E3A;
+    text-align: center;
+    padding-top: .5rem;
+    border: .1rem black solid;
+}
+/* Grid parameters for individual images */
+div.medPic1 {
+	grid-area: 1 / 1 / 3 / 5;
+}
+div.medPic1 img {
+    width: 100%;
+    height: 100%;
+}
+div.medPic2 {
+	grid-area: 1 / 5 / 3 / 9;
+
+}
+div.medPic2 img {
+    width: 99%;
+    height: 100%;
+}
+div.medPic3 {
+	grid-area: 3 / 1 / 5 / 5;
+}
+div.medPic3 img {
+    width: 22rem;
+    height: 28rem;
+} 
+div.medPic4 {
+	grid-area: 3 / 5 / 5 / 9;
+}
+div.medPic4 img {
+    width: 99%;
+    height: 100%;
+}
+div.medPic5 {
+	grid-area: 5 / 1 / 7 / 5;
+}
+div.medPic5 img {
+    width: 100%;
+    height: 100%;
+}
+div.medPic6 {
+	grid-area: 5 / 5 / 7 / 9;
+}
+div.medPic6 img {
+    width: 99%;
+    height: 100%;
+}
+div.medPic7 {
+	grid-area: 7 / 1 / 9 / 5;
+}
+div.medPic7 img {
+    width: 100%;
+    height: 90%;
+}
+div.medPic8 {
+	grid-area: 7 / 5 / 9 / 9;
+}
+div.medPic8 img {
+    width: 99%;
+    height: 90%;
+}
+
+p.indexText > img {
+    border: .15rem solid black;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+
